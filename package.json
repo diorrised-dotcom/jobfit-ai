@@ -6,7 +6,7 @@
     "@anthropic-ai/sdk": "^1.21.0"
   },
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test \"test/*.test.mjs\"",
     "start": "node dev-server.mjs",
     "start:mock": "node dev-server.mjs --mock"
   }
