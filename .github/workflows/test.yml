@@ -10,3 +10,17 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm test
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t jobfit-ai .
+      - name: Smoke test the container (mock AI, no key)
+        run: |
+          docker run -d -p 8888:8888 --name app jobfit-ai --mock
+          sleep 3
+          curl -fsS http://localhost:8888/ | grep -q "JobFit AI"
+          curl -fsS -X POST http://localhost:8888/api/analyze \
+            -H "content-type: application/json" \
+            -d '{"job":"Junior dev","skills":"APIs"}' | grep -q '"score"'
