@@ -1,8 +1,10 @@
 # JobFit AI
 
+[![Tests](https://github.com/diorrised-dotcom/jobfit-ai/actions/workflows/test.yml/badge.svg)](https://github.com/diorrised-dotcom/jobfit-ai/actions/workflows/test.yml)
+
 Paste a job advert and your skills. JobFit AI gives you a match score, the skills you already have, the gaps to work on, and three honest lines for a cover letter.
 
-**Live demo:** _add your Netlify link here_
+**Live demo:** https://jobfit-ai-sigma.vercel.app
 
 ## How it works
 
@@ -16,6 +18,20 @@ browser (public/)  ──POST /api/analyze──▶  server function (netlify/fu
 - Nothing you paste is stored.
 
 Stack: plain HTML/CSS/JavaScript, serverless functions on Vercel or Netlify (Node), Anthropic TypeScript/JavaScript SDK.
+
+## Tests
+
+`npm test` runs 11 tests against a local fake of the Claude API, so they are free and need no key. They cover valid answers, input validation, a missing or invalid key, refusals and malformed AI output. GitHub Actions runs them on every push, and also builds the Docker image and checks that the container serves the app.
+
+## Docker
+
+```bash
+docker build -t jobfit-ai .
+docker run -p 8888:8888 -e ANTHROPIC_API_KEY=your-key jobfit-ai   # real AI
+docker run -p 8888:8888 jobfit-ai --mock                            # fake answer, no key
+```
+
+Then open http://localhost:8888.
 
 ## Deploy your own
 
