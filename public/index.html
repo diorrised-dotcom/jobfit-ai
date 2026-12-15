@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobFit AI – how well do you match this job?</title>
+<meta name="description" content="Paste a job advert and your skills. JobFit AI scores the match, lists gaps and drafts honest cover-letter lines.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">JobFit AI</p>
+    <h1>How well do you match this job?</h1>
+    <p class="lede">Paste a job advert and your skills. You get a match score, the skills you're missing, and three honest lines for your cover letter.</p>
+  </header>
+
+  <form id="form">
+    <label>Job advert
+      <textarea id="job" rows="10" maxlength="12000" required placeholder="Paste the full job advert here…"></textarea>
+    </label>
+    <label>Your skills and experience
+      <textarea id="skills" rows="6" maxlength="12000" required placeholder="e.g. Deployed React apps on Netlify, integrated REST APIs with API keys, built Roblox games…"></textarea>
+    </label>
+    <button type="submit" id="go">Check my match</button>
+  </form>
+
+  <p id="status" role="status"></p>
+
+  <section id="result" hidden>
+    <div class="score"><span id="score">0</span><small>/100 match</small></div>
+    <p id="summary"></p>
+    <div class="cols">
+      <div><h2>You have</h2><ul id="matches"></ul></div>
+      <div><h2>To work on</h2><ul id="gaps"></ul></div>
+    </div>
+    <h2>Lines for your cover letter</h2>
+    <ol id="pitch"></ol>
+  </section>
+
+  <footer>Built by <a href="https://github.com/diorrised-dotcom">diorrised-dotcom</a> · The AI runs on the server, so no API key is ever sent to your browser · Your text is not stored.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
