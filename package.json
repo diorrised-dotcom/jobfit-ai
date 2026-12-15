@@ -4,5 +4,10 @@
   "type": "module",
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "start": "node dev-server.mjs",
+    "start:mock": "node dev-server.mjs --mock"
   }
 }
