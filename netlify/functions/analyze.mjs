@@ -22,7 +22,7 @@ export default async (req) => {
   if (req.method !== "POST") return json({ error: "Use POST." }, 405);
 
   if (!process.env.ANTHROPIC_API_KEY) {
-    return json({ error: "The server has no API key yet. Add ANTHROPIC_API_KEY in Netlify's environment variables." }, 500);
+    return json({ error: "The server has no API key yet. Add ANTHROPIC_API_KEY to the hosting environment variables." }, 500);
   }
 
   let job, skills;
